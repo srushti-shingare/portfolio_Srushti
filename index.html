@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,31 +25,32 @@
        1. Design Tokens & Theme Variables
        ========================================================================== */
     :root {
-      --bg-primary: #f8fafc;
-      --bg-secondary: #f1f5f9;
+      /* AWS Cloudscape Light Theme */
+      --bg-primary: #f2f3f3;
+      --bg-secondary: #eaeded;
       --surface-card: #ffffff;
-      --surface-elevated: rgba(255, 255, 255, 0.86);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --border-subtle: #e2e8f0;
-      --border-strong: #cbd5e1;
+      --surface-elevated: rgba(242, 243, 243, 0.88);
+      --text-primary: #16191f;
+      --text-secondary: #414d5c;
+      --text-muted: #5f6b7a;
+      --border-subtle: #d5dbdb;
+      --border-strong: #aab7b8;
 
-      /* Single Accent Palette (Emerald) */
-      --accent: #059669;
-      --accent-hover: #047857;
-      --accent-soft: rgba(5, 150, 105, 0.1);
-      --accent-border: rgba(5, 150, 105, 0.28);
+      /* AWS Orange Accent (accessible contrast on light surfaces) */
+      --accent: #c85a00;
+      --accent-hover: #a84b00;
+      --accent-soft: rgba(255, 153, 0, 0.12);
+      --accent-border: rgba(200, 90, 0, 0.32);
       --accent-contrast: #ffffff;
 
       /* Placeholder Indicator */
-      --placeholder-bg: rgba(217, 119, 6, 0.1);
-      --placeholder-text: #b45309;
-      --placeholder-border: rgba(217, 119, 6, 0.35);
+      --placeholder-bg: rgba(255, 153, 0, 0.12);
+      --placeholder-text: #9a4a00;
+      --placeholder-border: rgba(200, 90, 0, 0.38);
 
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 18px 38px -10px rgba(15, 23, 42, 0.1);
+      --shadow-sm: 0 1px 2px rgba(22, 25, 31, 0.05);
+      --shadow-md: 0 8px 24px -4px rgba(22, 25, 31, 0.08), 0 2px 6px -1px rgba(22, 25, 31, 0.05);
+      --shadow-lg: 0 18px 38px -10px rgba(22, 25, 31, 0.12);
 
       --font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
       --font-body: "Inter", system-ui, -apple-system, sans-serif;
@@ -67,29 +68,31 @@
     }
 
     [data-theme="dark"] {
-      --bg-primary: #0b1120;
-      --bg-secondary: #111827;
-      --surface-card: #151e31;
-      --surface-elevated: rgba(11, 17, 32, 0.85);
+      /* AWS Squid Ink Dark Theme */
+      --bg-primary: #131a22;
+      --bg-secondary: #1a2430;
+      --surface-card: #232f3e;
+      --surface-elevated: rgba(19, 26, 34, 0.88);
       --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(148, 163, 184, 0.28);
+      --text-secondary: #d5dbe3;
+      --text-muted: #9aa5b5;
+      --border-subtle: rgba(213, 219, 227, 0.14);
+      --border-strong: rgba(213, 219, 227, 0.26);
 
-      --accent: #10b981;
-      --accent-hover: #34d399;
-      --accent-soft: rgba(16, 185, 129, 0.14);
-      --accent-border: rgba(16, 185, 129, 0.35);
-      --accent-contrast: #042f2e;
+      /* AWS Orange Accent */
+      --accent: #ff9900;
+      --accent-hover: #ffad33;
+      --accent-soft: rgba(255, 153, 0, 0.14);
+      --accent-border: rgba(255, 153, 0, 0.36);
+      --accent-contrast: #131a22;
 
-      --placeholder-bg: rgba(245, 158, 11, 0.14);
-      --placeholder-text: #fbbf24;
-      --placeholder-border: rgba(245, 158, 11, 0.35);
+      --placeholder-bg: rgba(255, 153, 0, 0.14);
+      --placeholder-text: #ffad33;
+      --placeholder-border: rgba(255, 153, 0, 0.36);
 
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 22px 44px -12px rgba(0, 0, 0, 0.5);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 22px 44px -12px rgba(0, 0, 0, 0.56);
     }
 
     /* ==========================================================================
@@ -249,7 +252,7 @@
     .btn-primary {
       background: var(--accent);
       color: var(--accent-contrast);
-      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.24);
+      box-shadow: 0 4px 14px rgba(255, 153, 0, 0.24);
     }
 
     .btn-primary:hover {
@@ -2078,14 +2081,13 @@
         iconLight.style.display = isDark ? "block" : "none";
       }
 
-      const savedTheme = localStorage.getItem("portfolio-theme");
-      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+      const savedTheme = localStorage.getItem("portfolio-theme-aws");
+      applyTheme(savedTheme || "dark");
 
       themeToggle.addEventListener("click", () => {
         const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
         applyTheme(nextTheme);
-        localStorage.setItem("portfolio-theme", nextTheme);
+        localStorage.setItem("portfolio-theme-aws", nextTheme);
       });
 
       /* --------------------------------------------------------------------
